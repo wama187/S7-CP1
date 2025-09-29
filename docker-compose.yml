@@ -1,0 +1,40 @@
+services:
+  express:
+    build:
+      context: ./Express
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/mongoose
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:latest
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+
+  vue:
+    build:
+      context: ./Vue
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - express
+
+  react:
+    build:
+      context: ./React
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    depends_on:
+      - express
+
+volumes:
+  mongodata:
