@@ -1,36 +1,46 @@
 const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema({
-dni: {
-  type: String,
-  required: true,
-  unique: true,
-  minlength: [10, "El DNI debe tener exactamente 10 dígitos"],
-  maxlength: [10, "El DNI debe tener exactamente 10 dígitos"],
-  validate: {
-    validator: function(v) {
-      return /^\d+$/.test(v);
-    },
-    message: props => `${props.value} no es un DNI válido`
-  }
-},
-first_name: {
+  dni: {
+    type: String,
+    required: true,
+    unique: true,
+    validate: {
+      validator: function(v) {
+        return /^\d+$/.test(v);
+      },
+      message: props => `${props.value} no es un DNI válido`
+    }
+  },
+  first_name: {
+    type: String,
+    required: true,
+    validate: {
+      validator: function(v) {
+        return /^[A-Za-zÀ-ÖØ-öø-ÿ\s'-]+$/.test(v);
+      },
+      message: props => `${props.value} no es un nombre válido`
+    }
+  },
+  last_name: {
+    type: String,
+    required: true,
+    validate: {
+      validator: function(v) {
+        return /^[A-Za-zÀ-ÖØ-öø-ÿ\s'-]+$/.test(v);
+      },
+      message: props => `${props.value} no es un apellido válido`
+    }
+  },
+  gender: {
     type: String,
     required: true,
   },
-last_name: {
-    type: String,
-    required: true,
-},
-gender: {
+  city: {
     type: String,
     required: true,
   },
-city: {
-    type: String,
-    required: true,
-  },
-birthday: {
+  birthday: {
     type: Date,
     required: true,
   }
