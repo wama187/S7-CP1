@@ -5,6 +5,8 @@ dni: {
   type: String,
   required: true,
   unique: true,
+  minlength: [10, "El DNI debe tener exactamente 10 dígitos"],
+  maxlength: [10, "El DNI debe tener exactamente 10 dígitos"],
   validate: {
     validator: function(v) {
       return /^\d+$/.test(v);
